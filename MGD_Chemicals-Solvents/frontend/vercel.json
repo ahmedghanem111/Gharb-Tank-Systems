@@ -8,6 +8,10 @@
     {
       "source": "/uploads/:path*",
       "destination": "https://mgdchemicals-solvents-production.up.railway.app/uploads/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
