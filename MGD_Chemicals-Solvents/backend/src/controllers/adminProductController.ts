@@ -1,10 +1,12 @@
 import { Request, Response } from 'express';
+import fs from 'fs/promises';
 import { z } from 'zod';
 import { Product } from '../models/Product';
 import { AppError, asyncHandler } from '../utils/errors';
 import { escapeRegex } from '../utils/sanitize';
 import { productSchema } from '../validators/schemas';
 import { recordAuditLog } from '../services/auditService';
+import { matchesDocumentSignature } from '../middleware/upload';
 
 export const adminListProducts = asyncHandler(async (req: Request, res: Response) => {
   const page = Math.max(1, parseInt(String(req.query.page || '1'), 10));
@@ -145,6 +147,11 @@ export const adminUploadImage = asyncHandler(async (req: Request, res: Response)
 export const adminUploadDocument = asyncHandler(async (req: Request, res: Response) => {
   if (!req.file) {
     throw new AppError('لم يتم إرفاق أي مستند PDF.', 400, 'NO_FILE');
+  }
+  const contents = await fs.readFile(req.file.path);
+  if (!matchesDocumentSignature(contents, req.file.mimetype)) {
+    await fs.unlink(req.file.path);
+    throw new AppError('محتوى الملف لا يطابق نوعه المعلن.', 400, 'INVALID_FILE_CONTENT');
   }
   const url = `/uploads/documents/${req.file.filename}`;
   res.status(201).json({ success: true, data: { url, filename: req.file.filename } });

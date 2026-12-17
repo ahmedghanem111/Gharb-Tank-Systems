@@ -12,7 +12,10 @@ fs.mkdirSync(imagesDir, { recursive: true });
 fs.mkdirSync(docsDir, { recursive: true });
 
 const ALLOWED_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
-const ALLOWED_DOC_MIMES = new Set(['application/pdf']);
+const ALLOWED_DOC_TYPES: Record<string, string> = {
+  '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.png': 'image/png', '.webp': 'image/webp',
+};
 
 function createStorage(targetDir: string) {
   return multer.diskStorage({
@@ -32,7 +35,7 @@ export const uploadImage = multer({
   limits: { fileSize: env.maxImageSizeMb * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     if (!ALLOWED_IMAGE_MIMES.has(file.mimetype)) {
-      cb(new AppError('نوع الصورة غير مدعوم. المسموح: JPG, PNG, WEBP, GIF.', 400, 'INVALID_FILE_TYPE'));
+      cb(new AppError('Unsupported image type. Allowed: JPG, PNG, WEBP, GIF.', 400, 'INVALID_FILE_TYPE'));
       return;
     }
     cb(null, true);
@@ -43,10 +46,19 @@ export const uploadDocument = multer({
   storage: createStorage(docsDir),
   limits: { fileSize: env.maxDocSizeMb * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    if (!ALLOWED_DOC_MIMES.has(file.mimetype)) {
-      cb(new AppError('نوع المستند غير مدعوم. المسموح: PDF فقط.', 400, 'INVALID_FILE_TYPE'));
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (ALLOWED_DOC_TYPES[ext] !== file.mimetype) {
+      cb(new AppError('Unsupported file type. Allowed: PDF, JPG, JPEG, PNG, WEBP.', 400, 'INVALID_FILE_TYPE'));
       return;
     }
     cb(null, true);
   },
 });
+
+export function matchesDocumentSignature(buffer: Buffer, mimeType: string): boolean {
+  if (mimeType === 'application/pdf') return buffer.subarray(0, 5).toString('ascii') === '%PDF-';
+  if (mimeType === 'image/jpeg') return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  if (mimeType === 'image/png') return buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (mimeType === 'image/webp') return buffer.subarray(0, 4).toString('ascii') === 'RIFF' && buffer.subarray(8, 12).toString('ascii') === 'WEBP';
+  return false;
+}

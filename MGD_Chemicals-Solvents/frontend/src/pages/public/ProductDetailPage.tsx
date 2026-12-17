@@ -38,6 +38,7 @@ export const ProductDetailPage: React.FC = () => {
 
   const product = data?.product;
   const related = data?.related || [];
+  const isImageDocument = (url: string) => /\.(jpe?g|png|webp)$/i.test(url.split('?')[0]);
 
   const [selectedImage, setSelectedImage] = useState<string>('');
   const [selectedPkgIndex, setSelectedPkgIndex] = useState<number>(0);
@@ -316,8 +317,9 @@ export const ProductDetailPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="flex items-center justify-between p-3 rounded-lg border border-[#E3E9E4] hover:bg-[#EAF2ED] transition text-sm"
                   >
-                    <span className="font-medium text-[#202B25]">TDS — {doc.title}</span>
-                    <FileDown className="w-4 h-4 text-[#145333]" />
+                    {isImageDocument(doc.url) ? (
+                      <span className="flex items-center gap-3 min-w-0"><img src={doc.url} alt={doc.title} className="w-16 h-16 rounded object-cover" /><span className="font-medium text-[#202B25] truncate">TDS — {doc.title}</span></span>
+                    ) : <><span className="font-medium text-[#202B25]">TDS — {doc.title}</span><FileDown className="w-4 h-4 text-[#145333]" /></>}
                   </a>
                 ))}
                 {product.safetyDocuments?.map((doc, idx) => (
@@ -328,8 +330,9 @@ export const ProductDetailPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="flex items-center justify-between p-3 rounded-lg border border-[#E3E9E4] hover:bg-[#EAF2ED] transition text-sm"
                   >
-                    <span className="font-medium text-[#202B25]">SDS / MSDS — {doc.title}</span>
-                    <FileDown className="w-4 h-4 text-[#145333]" />
+                    {isImageDocument(doc.url) ? (
+                      <span className="flex items-center gap-3 min-w-0"><img src={doc.url} alt={doc.title} className="w-16 h-16 rounded object-cover" /><span className="font-medium text-[#202B25] truncate">SDS / MSDS — {doc.title}</span></span>
+                    ) : <><span className="font-medium text-[#202B25]">SDS / MSDS — {doc.title}</span><FileDown className="w-4 h-4 text-[#145333]" /></>}
                   </a>
                 ))}
               </div>

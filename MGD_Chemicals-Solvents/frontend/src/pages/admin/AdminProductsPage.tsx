@@ -225,6 +225,8 @@ export const AdminProductsPage: React.FC = () => {
     }
   };
 
+  const isImageDocument = (url: string) => /\.(jpe?g|png|webp)$/i.test(url.split('?')[0]);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -566,34 +568,52 @@ export const AdminProductsPage: React.FC = () => {
                 <label className="block font-semibold mb-2">مستند TDS ({form.technicalDocuments.length})</label>
                 <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F5F7F5] border border-[#E3E9E4] font-semibold cursor-pointer">
                   <Upload className="w-3.5 h-3.5" />
-                  <span>رفع PDF</span>
+                  <span>رفع PDF أو صورة</span>
                   <input
                     type="file"
-                    accept="application/pdf"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
                     className="hidden"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
                       if (f) handleFileUpload(f, 'tds');
+                      e.currentTarget.value = '';
                     }}
                   />
                 </label>
+                <div className="mt-2 space-y-2">
+                  {form.technicalDocuments.map((doc, i) => (
+                    <div key={`${doc.url}-${i}`} className="flex items-center gap-2">
+                      {isImageDocument(doc.url) ? <img src={doc.url} alt={doc.title} className="w-12 h-12 rounded object-cover" /> : <span className="text-xs">PDF</span>}
+                      <span className="truncate">{doc.title}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div>
                 <label className="block font-semibold mb-2">مستند SDS/MSDS ({form.safetyDocuments.length})</label>
                 <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F5F7F5] border border-[#E3E9E4] font-semibold cursor-pointer">
                   <Upload className="w-3.5 h-3.5" />
-                  <span>رفع PDF</span>
+                  <span>رفع PDF أو صورة</span>
                   <input
                     type="file"
-                    accept="application/pdf"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
                     className="hidden"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
                       if (f) handleFileUpload(f, 'sds');
+                      e.currentTarget.value = '';
                     }}
                   />
                 </label>
+                <div className="mt-2 space-y-2">
+                  {form.safetyDocuments.map((doc, i) => (
+                    <div key={`${doc.url}-${i}`} className="flex items-center gap-2">
+                      {isImageDocument(doc.url) ? <img src={doc.url} alt={doc.title} className="w-12 h-12 rounded object-cover" /> : <span className="text-xs">PDF</span>}
+                      <span className="truncate">{doc.title}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
