@@ -72,7 +72,7 @@ export function createApp() {
       `${baseUrl}/contact`,
       `${baseUrl}/faq`,
       ...categories.map((c) => `${baseUrl}/categories/${c.slug}`),
-      ...products.map((p) => `${baseUrl}/products/${p.slug}`),
+      ...products.map((p) => `${baseUrl}/products/${p.slug}/${p._id}`),
     ];
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>

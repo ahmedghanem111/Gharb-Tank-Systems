@@ -59,7 +59,7 @@ const productSchema = new Schema<IProduct>(
   {
     nameAr: { type: String, required: true, trim: true },
     nameEn: { type: String, trim: true, default: '' },
-    slug: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
+    slug: { type: String, required: true, lowercase: true, trim: true, index: true },
     sku: { type: String, required: true, unique: true, uppercase: true, trim: true, index: true },
     descriptionAr: { type: String, required: true, trim: true },
     descriptionEn: { type: String, trim: true, default: '' },

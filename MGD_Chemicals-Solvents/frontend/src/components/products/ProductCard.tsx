@@ -47,7 +47,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
   if (viewMode === 'list') {
     return (
       <div className="bg-white border border-[#E3E9E4] rounded-lg p-4 flex flex-col sm:flex-row gap-4 hover:border-[#145333]/50 transition">
-        <Link to={`/products/${product.slug}`} className="w-full sm:w-44 h-36 shrink-0 rounded-md overflow-hidden bg-[#F5F7F5]">
+        <Link to={`/products/${product.slug}/${product._id}`} className="w-full sm:w-44 h-36 shrink-0 rounded-md overflow-hidden bg-[#F5F7F5]">
           <img src={mainImage} alt={product.nameAr} className="w-full h-full object-cover" loading="lazy" />
         </Link>
         <div className="flex-1 flex flex-col justify-between gap-3">
@@ -58,7 +58,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
               </span>
               <span className="text-xs text-[#758078] ltr-num">SKU: {product.sku}</span>
             </div>
-            <Link to={`/products/${product.slug}`} className="block">
+            <Link to={`/products/${product.slug}/${product._id}`} className="block">
               <h3 className="text-base font-bold text-[#202B25] hover:text-[#145333] transition">
                 {product.nameAr}
               </h3>
@@ -85,7 +85,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
             </div>
             <div className="flex items-center gap-2">
               <Link
-                to={`/products/${product.slug}`}
+                to={`/products/${product.slug}/${product._id}`}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E3E9E4] text-xs font-semibold text-[#202B25] hover:bg-[#F5F7F5]"
               >
                 <Eye className="w-3.5 h-3.5" />
@@ -108,7 +108,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
 
   return (
     <div className="bg-white border border-[#E3E9E4] rounded-lg overflow-hidden flex flex-col hover:border-[#145333]/50 transition shadow-2xs">
-      <Link to={`/products/${product.slug}`} className="block relative h-48 bg-[#F5F7F5] overflow-hidden">
+      <Link to={`/products/${product.slug}/${product._id}`} className="block relative h-48 bg-[#F5F7F5] overflow-hidden">
         <img
           src={mainImage}
           alt={product.nameAr}
@@ -131,7 +131,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
             <span className="text-[#758078] ltr-num">{product.sku}</span>
           </div>
 
-          <Link to={`/products/${product.slug}`}>
+          <Link to={`/products/${product.slug}/${product._id}`}>
             <h3 className="text-base font-bold text-[#202B25] hover:text-[#145333] transition line-clamp-1">
               {product.nameAr}
             </h3>
@@ -170,7 +170,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
 
           <div className="grid grid-cols-2 gap-2">
             <Link
-              to={`/products/${product.slug}`}
+              to={`/products/${product.slug}/${product._id}`}
               className="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-md border border-[#E3E9E4] text-xs font-semibold text-[#202B25] hover:bg-[#F5F7F5] transition"
             >
               <Eye className="w-3.5 h-3.5" />

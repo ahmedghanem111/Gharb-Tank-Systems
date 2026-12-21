@@ -225,14 +225,14 @@ export const QuotationCartPage: React.FC = () => {
                 key={item.id}
                 className="bg-white border border-[#E3E9E4] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4"
               >
-                <Link to={`/products/${item.slug}`} className="w-full sm:w-28 h-28 rounded-lg overflow-hidden bg-[#F5F7F5] shrink-0">
+                <Link to={`/products/${item.slug}/${item.productId}`} className="w-full sm:w-28 h-28 rounded-lg overflow-hidden bg-[#F5F7F5] shrink-0">
                   <img src={item.image} alt={item.nameAr} className="w-full h-full object-cover" />
                 </Link>
 
                 <div className="flex-1 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <Link to={`/products/${item.slug}`} className="text-base font-bold text-[#202B25] hover:text-[#145333]">
+                      <Link to={`/products/${item.slug}/${item.productId}`} className="text-base font-bold text-[#202B25] hover:text-[#145333]">
                         {item.nameAr}
                       </Link>
                       {item.nameEn && <p className="text-xs text-[#758078] ltr-num">{item.nameEn}</p>}

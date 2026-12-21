@@ -19,21 +19,21 @@ import { useRecentlyViewed } from '../../hooks/useRecentlyViewed';
 import { ProductCard } from '../../components/products/ProductCard';
 
 export const ProductDetailPage: React.FC = () => {
-  const { slug } = useParams<{ slug: string }>();
+  const { slug, id } = useParams<{ slug: string; id?: string }>();
   const { addItem } = useQuotationCart();
   const { showToast } = useToast();
   const { recent, addViewedProduct } = useRecentlyViewed();
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['public-product', slug],
+    queryKey: ['public-product', id || slug],
     queryFn: async () => {
       const res = await apiRequest<{
         success: boolean;
         data: { product: Product; related: Product[] };
-      }>(`/public/products/${slug}`);
+      }>(id ? `/public/products/id/${id}` : `/public/products/${slug}`);
       return res.data;
     },
-    enabled: !!slug,
+    enabled: !!(id || slug),
   });
 
   const product = data?.product;
@@ -382,7 +382,7 @@ export const ProductDetailPage: React.FC = () => {
               .map((r) => (
                 <Link
                   key={r._id}
-                  to={`/products/${r.slug}`}
+                  to={`/products/${r.slug}/${r._id}`}
                   className="bg-white border border-[#E3E9E4] rounded-lg overflow-hidden hover:border-[#145333] transition"
                 >
                   <div className="h-28 bg-[#F5F7F5]">

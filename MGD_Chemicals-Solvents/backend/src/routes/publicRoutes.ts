@@ -5,6 +5,7 @@ import {
   getPublicCategories,
   getPublicCategoryBySlug,
   getPublicProductBySlug,
+  getPublicProductById,
   getPublicProducts,
   getPublicSettings,
   submitContactMessage,
@@ -24,6 +25,7 @@ router.get('/categories', getPublicCategories);
 router.get('/categories/:slug', getPublicCategoryBySlug);
 router.get('/brands', getPublicBrands);
 router.get('/products', getPublicProducts);
+router.get('/products/id/:id', getPublicProductById);
 router.get('/products/:slug', getPublicProductBySlug);
 router.post('/quotations', quotationLimiter, submitQuotation);
 router.post('/contact', quotationLimiter, submitContactMessage);

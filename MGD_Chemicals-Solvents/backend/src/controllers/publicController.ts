@@ -120,9 +120,8 @@ export const getPublicProducts = asyncHandler(async (req: Request, res: Response
   });
 });
 
-export const getPublicProductBySlug = asyncHandler(async (req: Request, res: Response) => {
-  const slug = String(req.params.slug || '').toLowerCase();
-  const product = await Product.findOne({ slug, isActive: true })
+const getPublicProduct = async (filter: Record<string, unknown>, res: Response) => {
+  const product = await Product.findOne({ ...filter, isActive: true })
     .populate('category', 'nameAr nameEn slug descriptionAr')
     .populate('brand', 'nameAr nameEn slug')
     .lean();
@@ -141,6 +140,14 @@ export const getPublicProductBySlug = asyncHandler(async (req: Request, res: Res
     .lean();
 
   res.json({ success: true, data: { product, related } });
+};
+
+export const getPublicProductBySlug = asyncHandler(async (req: Request, res: Response) => {
+  await getPublicProduct({ slug: String(req.params.slug || '').toLowerCase() }, res);
+});
+
+export const getPublicProductById = asyncHandler(async (req: Request, res: Response) => {
+  await getPublicProduct({ _id: req.params.id }, res);
 });
 
 export const getPublicCategoryBySlug = asyncHandler(async (req: Request, res: Response) => {
